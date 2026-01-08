@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            background: #e0e0e0;
+            font-family: sans-serif;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 10px;
+            width: fit-content;
+            margin: 20px auto;
+        }
+
+        .item {
+            text-align: center;
+        }
+
+        img {
+            width: 180px;
+            height: 180px;
+            background: repeating-conic-gradient(#fff 0% 25%, #ccc 0% 50%) 50% / 20px 20px;
+            border: 1px solid #999;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 style="text-align:center">Generated Emojis (64)</h1>
+    <div class="grid" id="grid"></div>
+    <script>
+        const grid = document.getElementById('grid');
+        for (let i = 1; i <= 32; i++) {
+            const num = String(i).padStart(3, '0');
+            const div = document.createElement('div');
+            div.className = 'item';
+            div.innerHTML = `<img src="./output/${num}.png"><br>${num}.png`;
+            grid.appendChild(div);
+        }
+    </script>
+</body>
+
+</html>

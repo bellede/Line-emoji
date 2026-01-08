@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            background: #444;
+            color: #fff;
+            font-family: monospace;
+        }
+
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .item {
+            text-align: center;
+            width: 100px;
+        }
+
+        img {
+            width: 80px;
+            height: 80px;
+            border: 1px solid #777;
+            background: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="grid">
+        <script>
+            const files = [
+                "052", "053", "057", "058", "059", "060", "061", "064", "067", "075",
+                "076", "077", "078", "079", "080", "134", "140", "143", "155", "157",
+                "158", "159", "160", "161", "163", "164", "165", "167", "168", "172",
+                "173", "176", "178", "181", "187", "188", "189", "190", "191", "192"
+            ];
+            files.forEach(f => {
+                document.write(`<div class="item"><img src="./output_selected/${f}.png"><br>${f}</div>`);
+            });
+        </script>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            background: #222;
+            font-family: sans-serif;
+            color: #eee;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ddd;
+        }
+
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px;
+            justify-content: center;
+            width: 600px;
+            margin: 0 auto;
+        }
+
+        .item {
+            text-align: center;
+            font-size: 12px;
+            color: #aaa;
+            width: 60px;
+        }
+
+        img {
+            width: 60px;
+            height: 60px;
+            background: repeating-conic-gradient(#555 0% 25%, #777 0% 50%) 50% / 10px 10px;
+            border: 1px solid #666;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Sorted Emojis (001-040)</h1>
+    <div class="grid" id="grid"></div>
+    <script>
+        const grid = document.getElementById('grid');
+        const TOTAL = 40;
+
+        for (let i = 1; i <= TOTAL; i++) {
+            const num = String(i).padStart(3, '0');
+            const div = document.createElement('div');
+            div.className = 'item';
+            div.innerHTML = `<img src="./output_selected1/${num}.png" loading="lazy"><br>${num}`;
+            grid.appendChild(div);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            background: #222;
+            font-family: sans-serif;
+            color: #eee;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ddd;
+        }
+
+        h2 {
+            background: #444;
+            padding: 10px;
+            margin-top: 40px;
+            border-radius: 5px;
+        }
+
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .item {
+            text-align: center;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        img {
+            width: 100px;
+            height: 100px;
+            background: repeating-conic-gradient(#555 0% 25%, #777 0% 50%) 50% / 20px 20px;
+            border: 1px solid #666;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Batch Verification (All Sets)</h1>
+
+    <div id="container"></div>
+
+    <script>
+        const container = document.getElementById('container');
+        const DATA = [
+            { id: 1, count: 50, title: "Set 1 (LINEemoji1.png)" },
+            { id: 2, count: 45, title: "Set 2 (LINEemoji2.png)" },
+            { id: 3, count: 58, title: "Set 3 (LINEemoji3.png)" },
+            { id: 4, count: 55, title: "Set 4 (LINEemoji4.png)" }
+        ];
+
+        DATA.forEach(set => {
+            const section = document.createElement('section');
+            const title = document.createElement('h2');
+            title.textContent = `${set.title} - ${set.count} images`;
+            section.appendChild(title);
+
+            const grid = document.createElement('div');
+            grid.className = 'grid';
+
+            for (let i = 1; i <= set.count; i++) {
+                const num = String(i).padStart(3, '0');
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.innerHTML = `<img src="./output_smart_${set.id}/${num}.png" loading="lazy"><br>${num}`;
+                grid.appendChild(div);
+            }
+
+            section.appendChild(grid);
+            container.appendChild(section);
+        });
+    </script>
+</body>
+
+</html>
